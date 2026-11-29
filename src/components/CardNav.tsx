@@ -1,4 +1,4 @@
-import { Bookmark, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { t } from "../lib/ui";
 import type { MotherTongue } from "../types";
 
@@ -10,9 +10,10 @@ type CardNavProps = {
   onPrev: () => void;
   onNext: () => void;
   onSave: () => void;
+  onRestart: () => void;
 };
 
-export function CardNav({ tongue, canPrev, canNext, saved, onPrev, onNext, onSave }: CardNavProps) {
+export function CardNav({ tongue, canPrev, canNext, saved, onPrev, onNext, onSave, onRestart }: CardNavProps) {
   return (
     <div className="card-nav">
       <button type="button" onClick={onPrev} disabled={!canPrev} className="card-nav-side">
@@ -23,10 +24,17 @@ export function CardNav({ tongue, canPrev, canNext, saved, onPrev, onNext, onSav
         <Bookmark className={`h-4 w-4 shrink-0 ${saved ? "fill-current" : ""}`} aria-hidden />
         <span>{saved ? t(tongue, "saved") : t(tongue, "save")}</span>
       </button>
-      <button type="button" onClick={onNext} disabled={!canNext} className="card-nav-side">
-        <span>{t(tongue, "next")}</span>
-        <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
-      </button>
+      {canNext ? (
+        <button type="button" onClick={onNext} className="card-nav-side">
+          <span>{t(tongue, "next")}</span>
+          <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
+        </button>
+      ) : (
+        <button type="button" onClick={onRestart} className="card-nav-side">
+          <RotateCcw className="h-4 w-4 shrink-0" aria-hidden />
+          <span>{t(tongue, "again")}</span>
+        </button>
+      )}
     </div>
   );
 }

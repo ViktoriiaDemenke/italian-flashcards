@@ -65,7 +65,7 @@ export function Dashboard({
         <button
           type="button"
           onClick={onContinue}
-          className="min-h-12 rounded-2xl bg-emerald-500 text-sm font-medium text-slate-950"
+          className="min-h-12 rounded-2xl bg-emerald-500 text-sm font-medium text-slate-950 shadow-[0_8px_22px_-2px_rgba(16,185,129,0.48),inset_0_1px_0_rgba(255,255,255,0.16)]"
         >
           {t(tongue, "continueSession")}
         </button>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AudioLines, ChevronLeft, Sparkles } from "lucide-react";
+import { AudioLines, ChevronLeft, RotateCcw, Sparkles } from "lucide-react";
 import { CardNav } from "./components/CardNav";
 import { Dashboard } from "./components/Dashboard";
 import { RoleplayScreen } from "./components/RoleplayScreen";
@@ -165,6 +165,11 @@ export default function App() {
     setFlipped(false);
     setComplete(false);
     setTense("presente");
+  }
+
+  function restartTopic() {
+    setSlide("prev");
+    resetPosition();
   }
 
   function markStudied() {
@@ -407,6 +412,12 @@ export default function App() {
                 AI Розбір Слабких Місць ({weakIds.length})
               </button>
             )}
+            {deck.length > 0 && (
+              <button type="button" onClick={restartTopic} className="card-nav-side min-w-56">
+                <RotateCcw className="h-4 w-4 shrink-0" aria-hidden />
+                <span>{t(tongue, "again")}</span>
+              </button>
+            )}
           </section>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col justify-between gap-3">
@@ -445,6 +456,7 @@ export default function App() {
               onPrev={() => step(-1)}
               onNext={() => step(1)}
               onSave={toggleSaved}
+              onRestart={restartTopic}
             />
           </div>
         ))}
