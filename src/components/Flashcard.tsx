@@ -242,7 +242,7 @@ function CardExtras({
   return (
     <div className="flex w-full shrink-0 flex-col items-center gap-2 pt-6 text-center">
       {lines.length > 0 && <section className="rounded-xl border border-slate-800 bg-[#0f172a] px-3 py-3">
-        <p className="text-[11px] tracking-[0.16em] text-emerald-400">КОНТЕКСТ AI</p>
+        <p className="text-[11px] tracking-[0.16em] text-emerald-400">{t(tongue, "contextAi")}</p>
         <ul className="mt-2 flex flex-col gap-2">
           {lines.map((line) => (
             <li key={line} className="flex items-center justify-between gap-2">

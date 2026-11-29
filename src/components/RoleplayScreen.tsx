@@ -34,7 +34,7 @@ export function RoleplayScreen({ level, tongue, onClose }: RoleplayScreenProps) 
       </button>
       <header>
         <p className="text-xs tracking-[0.18em] text-emerald-400">{level}</p>
-        <h1 className="mt-1 text-2xl font-medium">Практика: AI Рольова Гра</h1>
+        <h1 className="mt-1 text-2xl font-medium">{t(tongue, "roleplayPractice")}</h1>
         <p className="mt-1 text-sm text-slate-400">
           {t(tongue, "roleplayHint")}
         </p>

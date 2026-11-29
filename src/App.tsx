@@ -51,8 +51,12 @@ export default function App() {
   const [browsing, setBrowsing] = useState(false);
   const [tongue] = useState<MotherTongue>(stored.tongue);
   const initial = selectionForLevel(pending?.level ?? stored.level);
-  const [filter, setFilter] = useState<FilterId>(pending?.filter ?? initial.filter);
-  const [topic, setTopic] = useState<TopicId | null>(pending?.topic ?? initial.topic);
+  const [filter, setFilter] = useState<FilterId>(pending ? pending.filter : initial.filter);
+  const [topic, setTopic] = useState<TopicId | null>(() => {
+    if (!pending) return initial.topic;
+    if (pending.topic && cardsFor(pending.level, pending.filter, pending.topic).length === 0) return null;
+    return pending.topic;
+  });
   const [mode, setMode] = useState<StudyMode>(pending?.section === "test" ? "quiz" : "cards");
   const [index, setIndex] = useState(pending?.cardIndex ?? 0);
   const [flipped, setFlipped] = useState(false);
@@ -146,10 +150,8 @@ export default function App() {
   }, [customIds, level, filter, topic]);
 
   useEffect(() => {
-    const exact = customIds ? cardsByIds(customIds) : cardsFor(level, filter, topic);
-    if (deck.length === 0) return;
-    if (exact.length === 0 || index >= deck.length) setIndex(0);
-  }, [customIds, level, filter, topic, deck.length, index]);
+    if (deck.length > 0 && index >= deck.length) setIndex(0);
+  }, [deck.length, index]);
 
   const card = deck[index];
   const saved = card ? savedIds.includes(card.id) : false;
@@ -233,7 +235,7 @@ export default function App() {
   function startWeakReview() {
     if (weakIds.length === 0) return;
     setCustomIds(weakIds);
-    setCustomTitle("AI Розбір Слабких Місць");
+    setCustomTitle(t(tongue, "weakReview"));
     setMode("cards");
     resetPosition();
   }
@@ -409,7 +411,7 @@ export default function App() {
                 className="inline-flex min-h-12 min-w-56 items-center justify-center gap-2 rounded-xl border border-emerald-300/80 bg-emerald-400/10 px-5 text-sm font-medium text-emerald-100 shadow-[0_0_24px_rgba(110,231,183,0.35)]"
               >
                 <Sparkles className="h-4 w-4" />
-                AI Розбір Слабких Місць ({weakIds.length})
+                {t(tongue, "weakReview")} ({weakIds.length})
               </button>
             )}
             {deck.length > 0 && (

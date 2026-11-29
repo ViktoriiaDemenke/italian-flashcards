@@ -153,7 +153,9 @@ export type UiKey =
   | "cardsWord"
   | "missedWord"
   | "roleplayHint"
-  | "nextLine";
+  | "nextLine"
+  | "weakReview"
+  | "contextAi";
 
 const UI: Record<UiKey, Record<MotherTongue, string>> = {
   streak: {
@@ -267,8 +269,8 @@ const UI: Record<UiKey, Record<MotherTongue, string>> = {
   quiz: { en: "Quiz Mode", uk: "Режим тесту", ru: "Режим теста", de: "Quizmodus", pl: "Tryb quizu", es: "Modo quiz", fr: "Mode quiz", ro: "Mod quiz" },
   toQuiz: { en: "Quiz this topic", uk: "Тест цієї теми", ru: "Тест этой темы", de: "Quiz zu diesem Thema", pl: "Quiz z tego tematu", es: "Quiz de este tema", fr: "Quiz de ce thème", ro: "Quiz la această temă" },
   cardOf: { en: "CARD {n} OF {total}", uk: "КАРТКА {n} З {total}", ru: "КАРТОЧКА {n} ИЗ {total}", de: "KARTE {n} VON {total}", pl: "KARTA {n} Z {total}", es: "TARJETA {n} DE {total}", fr: "CARTE {n} SUR {total}", ro: "CARDUL {n} DIN {total}" },
-  reveal: { en: "Click to reveal the translation", uk: "Натисніть, щоб побачити переклад", ru: "Нажмите, чтобы увидеть перевод", de: "Klicken, um die Übersetzung zu sehen", pl: "Kliknij, aby zobaczyć tłumaczenie", es: "Clic para ver la traducción", fr: "Cliquez pour voir la traduction", ro: "Clic pentru traducere" },
-  hide: { en: "Click to return to Italian", uk: "Натисніть, щоб повернутись до італійської", ru: "Нажмите, чтобы вернуться к итальянскому", de: "Klicken, um zum Italienischen zurückzukehren", pl: "Kliknij, aby wrócić do włoskiego", es: "Clic para volver al italiano", fr: "Cliquez pour revenir à l'italien", ro: "Clic pentru a reveni la italiană" },
+  reveal: { en: "Tap to reveal the translation", uk: "Натисніть, щоб побачити переклад", ru: "Нажмите, чтобы увидеть перевод", de: "Tippen, um die Übersetzung zu sehen", pl: "Dotknij, aby zobaczyć tłumaczenie", es: "Toca para ver la traducción", fr: "Touchez pour voir la traduction", ro: "Atinge pentru traducere" },
+  hide: { en: "Tap to return to Italian", uk: "Натисніть, щоб повернутись до італійської", ru: "Нажмите, чтобы вернуться к итальянскому", de: "Tippen, um zum Italienischen zurückzukehren", pl: "Dotknij, aby wrócić do włoskiego", es: "Toca para volver al italiano", fr: "Touchez pour revenir à l'italien", ro: "Atinge pentru a reveni la italiană" },
   back: { en: "Back", uk: "Назад", ru: "Назад", de: "Zurück", pl: "Wstecz", es: "Atrás", fr: "Retour", ro: "Înapoi" },
   save: { en: "Save / Review later", uk: "Зберегти / Повторити пізніше", ru: "Сохранить / Повторить позже", de: "Speichern / Später wiederholen", pl: "Zapisz / Powtórz później", es: "Guardar / Repetir luego", fr: "Enregistrer / Revoir plus tard", ro: "Salvează / Repetă mai târziu" },
   saved: { en: "Saved / To repeat", uk: "Збережено / Повторити", ru: "Сохранено / Повторить", de: "Gespeichert / Wiederholen", pl: "Zapisane / Do powtórki", es: "Guardada / A repetir", fr: "Enregistrée / À revoir", ro: "Salvată / De repetat" },
@@ -309,8 +311,10 @@ const UI: Record<UiKey, Record<MotherTongue, string>> = {
   noStudy: { en: "no study", uk: "без занять", ru: "без занятий", de: "kein Lernen", pl: "bez nauki", es: "sin estudio", fr: "pas d'étude", ro: "fără studiu" },
   cardsWord: { en: "cards", uk: "карток", ru: "карточек", de: "Karten", pl: "kart", es: "tarjetas", fr: "cartes", ro: "carduri" },
   missedWord: { en: "missed", uk: "помилок", ru: "ошибок", de: "Fehler", pl: "błędów", es: "fallos", fr: "erreurs", ro: "greșeli" },
-  roleplayHint: { en: "Lines from your deck. Say them out loud.", uk: "Репліки з вашої колоди. Проговоріть їх уголос.", ru: "Реплики из вашей колоды. Произнесите их вслух.", de: "Sätze aus deinem Stapel. Sprich sie laut.", pl: "Zdania z twojej talii. Powiedz je na głos.", es: "Frases de tu mazo. Dílas en voz alta.", fr: "Répliques de votre paquet. Dites-les à voix haute.", ro: "Replici din pachetul tău. Spune-le cu voce tare." },
+  roleplayHint: { en: "Lines from your deck. Say them out loud.", uk: "Репліки з вашої колоди. Проговоріть їх уголос.", ru: "Реплики из вашей колоды. Произнесите их вслух.", de: "Sätze aus deinem Stapel. Sprich sie laut.", pl: "Zdania z twojej talii. Powiedz je na głos.", es: "Frases de tu mazo. Dilas en voz alta.", fr: "Répliques de votre paquet. Dites-les à voix haute.", ro: "Replici din pachetul tău. Spune-le cu voce tare." },
   nextLine: { en: "Next line", uk: "Наступна репліка", ru: "Следующая реплика", de: "Nächster Satz", pl: "Następne zdanie", es: "Siguiente frase", fr: "Réplique suivante", ro: "Replica următoare" },
+  weakReview: { en: "AI Weak Spot Review", uk: "AI Розбір Слабких Місць", ru: "AI-разбор слабых мест", de: "KI-Analyse der Schwachstellen", pl: "AI: analiza słabych punktów", es: "Repaso IA de puntos débiles", fr: "Révision IA des points faibles", ro: "Analiză AI a punctelor slabe" },
+  contextAi: { en: "AI CONTEXT", uk: "КОНТЕКСТ AI", ru: "КОНТЕКСТ AI", de: "KI-KONTEXT", pl: "KONTEKST AI", es: "CONTEXTO IA", fr: "CONTEXTE IA", ro: "CONTEXT AI" },
 };
 
 export function t(lang: MotherTongue, key: UiKey) {

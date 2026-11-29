@@ -170,7 +170,11 @@ export function loadSession(): Session {
 
 export function saveSession(session: Session) {
   if (typeof localStorage === "undefined") return;
-  localStorage.setItem(KEY, JSON.stringify(session));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(session));
+  } catch {
+    return;
+  }
 }
 
 export function streakOnView(session: Pick<Session, "streak" | "lastStudyDay">, today = dayKey()) {
