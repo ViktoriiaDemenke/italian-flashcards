@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { Sparkles, Volume2 } from "lucide-react";
 import { SpeakButton } from "./SpeakButton";
 import { TENSE_LABEL, TENSE_ORDER } from "../data/deck";
@@ -75,7 +75,7 @@ export function Flashcard({
   }
 
   const exampleSpeaker = card.example ? (
-    <SpeakButton className="opacity-60" tongue={tongue} onSpeak={() => speak(card.example ?? "", rate)} />
+    <SpeakButton inCard tongue={tongue} onSpeak={() => speak(card.example ?? "", rate)} />
   ) : null;
 
   return (
@@ -90,12 +90,18 @@ export function Flashcard({
       <div className="relative min-h-0 flex-1">
       <div className={`perspective absolute inset-0 ${slide === "next" ? "card-slide-next" : "card-slide-prev"}`} key={card.id}>
         <div className={`card-inner ${flipped ? "is-flipped" : ""}`}>
-          <article className="card-face relative flex flex-col items-center justify-center overflow-y-auto rounded-xl border border-slate-800 bg-[#111827] px-6 text-center shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
-            <button type="button" onClick={onFlip} className="flex w-full cursor-pointer flex-col items-center justify-center gap-5 text-center">
+          <article
+            role="button"
+            tabIndex={0}
+            onClick={onFlip}
+            onKeyDown={(event) => flipByKey(event, onFlip)}
+            className="card-face relative flex cursor-pointer flex-col items-center overflow-y-auto rounded-xl border border-slate-800 bg-[#111827] px-6 pb-5 pt-5 text-center shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+          >
+            <p className="mb-2.5 shrink-0 text-[11px] leading-[1.2] tracking-[0.14em] text-slate-500">ITALIANO</p>
+            <div className="flex w-full flex-1 flex-col items-center justify-center py-4 text-center">
               <div className="flex w-full flex-col items-center">
-                <p className="text-[11px] tracking-[0.22em] text-slate-500">ITALIANO</p>
                 {multi && (
-                  <div className="mt-3 flex flex-wrap justify-center gap-2">
+                  <div className="mb-3 flex flex-wrap justify-center gap-2">
                     {available.map((id) => (
                       <button
                         key={id}
@@ -114,14 +120,14 @@ export function Flashcard({
                   </div>
                 )}
                 <h2
-                  className="mt-3 w-full cursor-pointer text-center text-3xl font-medium tracking-normal text-white"
+                  className="mb-6 flex min-h-[2.4em] w-full cursor-pointer items-center justify-center text-center text-[33px] font-semibold leading-[1.2] tracking-normal text-white"
                   onClick={playWord}
                 >
                   {card.italian}
                 </h2>
               </div>
               {forms && (
-                <div className="mx-auto grid w-full max-w-lg grid-cols-2 gap-x-8 gap-y-4 text-center">
+                <div className="mx-auto mb-6 grid w-full max-w-lg grid-cols-2 gap-x-8 gap-y-4 text-center">
                   {PAIRS.map((person) => (
                     <div key={person.key} className="border-t border-slate-800 pt-2">
                       <p className="text-[11px] tracking-[0.16em] text-slate-500">{person.label}</p>
@@ -131,15 +137,15 @@ export function Flashcard({
                 </div>
               )}
               {card.example && (
-                <div className="flex w-full justify-center px-2">
-                  <p className="inline-flex max-w-full items-center justify-center gap-3 text-center text-lg font-normal leading-relaxed text-slate-200">
+                <div className="flex min-h-[52px] w-full items-center justify-center px-2">
+                  <p className="inline-flex max-w-full items-center justify-center gap-3.5 text-center text-[18px] font-normal leading-[1.45] text-slate-200">
                     <span className="text-center">{card.example}</span>
                     {exampleSpeaker}
                   </p>
                 </div>
               )}
-              <p className="text-xs text-slate-500">{t(tongue, "reveal")}</p>
-            </button>
+              <p className="mt-4 text-[13px] leading-[1.35] text-slate-500">{t(tongue, "reveal")}</p>
+            </div>
             <CardExtras
               lines={contexts.map((line) => line.italian)}
               hint={hint}
@@ -150,28 +156,30 @@ export function Flashcard({
             />
           </article>
 
-          <article className="card-face card-back flex flex-col items-center justify-center overflow-y-auto rounded-xl border border-emerald-400/30 bg-[#111827] px-6 text-center shadow-[0_0_28px_rgba(16,185,129,0.12)]">
-            <button
-              type="button"
-              onClick={onFlip}
-              className="flex w-full cursor-pointer flex-col items-center justify-center gap-5 text-center"
-            >
+          <article
+            role="button"
+            tabIndex={0}
+            onClick={onFlip}
+            onKeyDown={(event) => flipByKey(event, onFlip)}
+            className="card-face card-back flex cursor-pointer flex-col items-center overflow-y-auto rounded-xl border border-emerald-400/30 bg-[#111827] px-6 pb-5 pt-[43px] text-center shadow-[0_0_28px_rgba(16,185,129,0.12)]"
+          >
+            <div className="flex w-full flex-1 flex-col items-center justify-center py-4 text-center">
               <h2
-                className="w-full cursor-pointer text-center text-3xl font-medium tracking-normal text-white"
+                className="mb-6 flex min-h-[2.4em] w-full cursor-pointer items-center justify-center text-center text-[33px] font-semibold leading-[1.2] tracking-normal text-white"
                 onClick={playWord}
               >
                 {translationOf(card, tongue)}
               </h2>
               {exampleTranslation && (
-                <div className="flex w-full justify-center px-2">
-                  <p className="inline-flex max-w-full items-center justify-center gap-3 text-center text-lg font-normal leading-relaxed text-slate-200">
+                <div className="flex min-h-[52px] w-full items-center justify-center px-2">
+                  <p className="inline-flex max-w-full items-center justify-center gap-3.5 text-center text-[18px] font-normal leading-[1.45] text-slate-200">
                     <span className="text-center">{exampleTranslation}</span>
                     {exampleSpeaker}
                   </p>
                 </div>
               )}
-              <p className="text-xs text-slate-500">{t(tongue, "hide")}</p>
-            </button>
+              <p className="mt-4 text-[13px] leading-[1.35] text-slate-500">{t(tongue, "hide")}</p>
+            </div>
             <CardExtras
               lines={contexts.map((line) => line.gloss)}
               hint={hint}
@@ -209,6 +217,13 @@ export function Flashcard({
   );
 }
 
+function flipByKey(event: KeyboardEvent<HTMLElement>, onFlip: () => void) {
+  if (event.target !== event.currentTarget) return;
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  onFlip();
+}
+
 function CardExtras({
   lines,
   hint,
@@ -225,28 +240,31 @@ function CardExtras({
   onSpeak: (phrase: string) => void;
 }) {
   return (
-    <div className="mt-4 flex w-full flex-col items-center gap-2 text-center">
+    <div className="flex w-full shrink-0 flex-col items-center gap-2 pt-6 text-center">
       {lines.length > 0 && <section className="rounded-xl border border-slate-800 bg-[#0f172a] px-3 py-3">
         <p className="text-[11px] tracking-[0.16em] text-emerald-400">КОНТЕКСТ AI</p>
         <ul className="mt-2 flex flex-col gap-2">
           {lines.map((line) => (
             <li key={line} className="flex items-center justify-between gap-2">
               <span className="text-sm leading-snug text-slate-200">{line}</span>
-              <SpeakButton tongue={tongue} onSpeak={() => onSpeak(line)} />
+              <SpeakButton inCard tongue={tongue} onSpeak={() => onSpeak(line)} />
             </li>
           ))}
         </ul>
       </section>}
       <button
         type="button"
-        onClick={onToggle}
-        className="inline-flex min-h-10 items-center gap-2 self-center rounded-full border border-slate-700 px-3 text-xs text-slate-300"
+        onClick={(event) => {
+          event.stopPropagation();
+          onToggle();
+        }}
+        className="inline-flex items-center gap-2 self-center rounded-full border border-slate-700 px-[18px] py-2.5 text-sm text-slate-300"
       >
         <Sparkles className="h-3.5 w-3.5 text-emerald-300/80" />
         {t(tongue, "grammar")}
       </button>
       {hintOpen && (
-        <ul className="rounded-xl border border-slate-800 bg-[#0f172a] px-3 py-2.5">
+        <ul onClick={(event) => event.stopPropagation()} className="cursor-default rounded-xl border border-slate-800 bg-[#0f172a] px-3 py-2.5">
           {hint.map((item) => (
             <li key={item} className="py-0.5 text-sm font-normal leading-relaxed text-slate-300">{item}</li>
           ))}

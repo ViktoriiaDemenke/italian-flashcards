@@ -51,22 +51,23 @@ export function QuizCard({ card, index, total, tongue, pool, onAnswer, slide }: 
         />
       </div>
       <div className="relative min-h-0 flex-1">
-      <article key={card.id} className={`absolute inset-0 flex flex-col overflow-y-auto rounded-xl border border-slate-800 bg-[#111827] px-6 ${slide === "next" ? "card-slide-next" : "card-slide-prev"}`}>
-        <div className="flex w-full flex-1 flex-col items-center justify-center gap-5 text-center">
-          <div className="flex w-full items-center justify-center gap-3">
-            <h2 className="text-center text-3xl font-medium tracking-normal text-white">{card.italian}</h2>
-            <SpeakButton tongue={tongue} onSpeak={() => speak(card.italian)} />
+      <article key={card.id} className={`absolute inset-0 flex flex-col overflow-y-auto rounded-xl border border-slate-800 bg-[#111827] px-6 py-5 ${slide === "next" ? "card-slide-next" : "card-slide-prev"}`}>
+        <div className="my-auto flex w-full flex-col">
+        <div className="flex w-full flex-col items-center text-center">
+          <div className="mb-6 flex w-full items-center justify-center gap-3">
+            <h2 className="text-center text-[33px] font-semibold leading-[1.2] tracking-normal text-white">{card.italian}</h2>
+            <SpeakButton inCard tongue={tongue} onSpeak={() => speak(card.italian)} />
           </div>
           {card.example && (
-            <div className="flex w-full justify-center">
-              <p className="inline-flex max-w-full items-center justify-center gap-3 text-center text-lg font-normal leading-relaxed text-slate-200">
+            <div className="flex w-full justify-center px-2">
+              <p className="inline-flex max-w-full items-center justify-center gap-3.5 text-center text-[18px] font-normal leading-[1.45] text-slate-200">
                 <span className="text-center">{card.example}</span>
-                <SpeakButton tongue={tongue} onSpeak={() => speak(card.example ?? "")} />
+                <SpeakButton inCard tongue={tongue} onSpeak={() => speak(card.example ?? "")} />
               </p>
             </div>
           )}
         </div>
-        <div className="mt-auto grid gap-2 pb-2 pt-10">
+        <div className="mt-8 grid gap-2">
           {choices.map((choice) => (
             <button
               key={choice.id}
@@ -77,6 +78,7 @@ export function QuizCard({ card, index, total, tongue, pool, onAnswer, slide }: 
               {translationOf(choice, tongue)}
             </button>
           ))}
+        </div>
         </div>
       </article>
       </div>
