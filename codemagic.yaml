@@ -1,0 +1,58 @@
+workflows:
+  ios-release:
+    name: iOS Release
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic_api
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.parliamo.italian
+      vars:
+        BUNDLE_ID: com.parliamo.italian
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install dependencies
+        script: |
+          set -euo pipefail
+          npm ci
+      - name: Build web app
+        script: |
+          set -euo pipefail
+          npm run build
+      - name: Sync Capacitor iOS
+        script: |
+          set -euo pipefail
+          npx cap sync ios
+      - name: Set up iOS signing
+        script: |
+          set -euo pipefail
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+      - name: Apply provisioning profiles
+        script: |
+          set -euo pipefail
+          xcode-project use-profiles
+      - name: Set build number and archive IPA
+        script: |
+          set -euo pipefail
+          cd ios/App
+          agvtool new-version -all "$BUILD_NUMBER"
+          cd ../..
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
