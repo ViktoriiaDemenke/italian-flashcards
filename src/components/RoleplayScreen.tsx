@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { DECK } from "../data/deck";
 import { SpeakButton } from "./SpeakButton";
 import { useSpeech } from "../hooks/useSpeech";
+import { exampleTranslationOf, translationOf } from "../lib/copy";
 import { t } from "../lib/ui";
 import type { Level, MotherTongue } from "../types";
 
@@ -46,7 +47,7 @@ export function RoleplayScreen({ level, tongue, onClose }: RoleplayScreenProps) 
             <h2 className="text-2xl font-medium text-white">{card.example}</h2>
             <SpeakButton tongue={tongue} onSpeak={() => speak(card.example ?? "")} />
           </div>
-          <p className="text-lg text-slate-300">{card.exampleTranslation?.[tongue] ?? card.translation[tongue]}</p>
+          <p className="text-lg text-slate-300">{exampleTranslationOf(card, tongue) ?? translationOf(card, tongue)}</p>
           <button
             type="button"
             onClick={() => setIndex((current) => (current + 1) % lines.length)}

@@ -8,6 +8,7 @@ import { TopicsScreen } from "./components/TopicsScreen";
 import { Flashcard } from "./components/Flashcard";
 import { QuizCard } from "./components/QuizCard";
 import { cardsFor, categoryCards, DECK, selectionForLevel } from "./data/deck";
+import { capitalizedItalian, translationOf } from "./lib/copy";
 import { cardsByIds } from "./lib/mix";
 import { loadSession, nextStudy, saveSession, streakOnView, topicKey, type Resume, type TopicProgress } from "./lib/session";
 import { t } from "./lib/ui";
@@ -15,16 +16,20 @@ import type { FilterId, GradeId, Level, MotherTongue, StudyMode, TenseId, TopicI
 
 const SPLASH_COUNT = 8;
 
-const SPLASH_SLOTS = [
-  { top: "10%", left: "50%", fade: "0.95" },
-  { top: "28%", left: "20%", fade: "0.42" },
-  { top: "28%", left: "80%", fade: "0.9" },
-  { top: "50%", left: "16%", fade: "0.82" },
-  { top: "50%", left: "84%", fade: "0.88" },
-  { top: "72%", left: "20%", fade: "0.78" },
-  { top: "72%", left: "80%", fade: "0.92" },
-  { top: "90%", left: "50%", fade: "0.62" },
-];
+const SPLASH_SLOTS = Array.from({ length: SPLASH_COUNT }, (_, index) => ({
+  angle: -90 + index * (360 / SPLASH_COUNT),
+  fade: ["0.95", "0.9", "0.88", "0.82", "0.78", "0.62", "0.42", "0.92"][index],
+}));
+
+function splashText(long: boolean) {
+  return {
+    overflowWrap: "normal" as const,
+    wordBreak: "normal" as const,
+    hyphens: "none" as const,
+    fontSize: long ? 11 : 12,
+    lineHeight: 1.25,
+  };
+}
 
 function splashCards(tongue: MotherTongue) {
   const short = DECK.filter((card) => card.italian.length <= 18 && card.translation[tongue].length <= 22);
@@ -37,8 +42,8 @@ function splashCards(tongue: MotherTongue) {
   }
   return pool.slice(0, SPLASH_COUNT).map((card, index) => ({
     id: card.id,
-    italian: card.italian,
-    translation: card.translation[tongue],
+    italian: capitalizedItalian(card.italian),
+    translation: translationOf(card, tongue),
     slot: SPLASH_SLOTS[index],
   }));
 }
@@ -248,15 +253,32 @@ export default function App() {
             {floating.map((item) => (
               <div
                 key={item.id}
-                className="launch-float"
+                className="pointer-events-none absolute"
                 style={{
-                  top: item.slot.top,
-                  left: item.slot.left,
-                  ["--fade" as string]: item.slot.fade,
+                  top: "50%",
+                  left: "50%",
+                  width: "min(132px, 22cqmin)",
+                  transform: `translate(-50%, -50%) rotate(${item.slot.angle}deg) translateY(calc(-1 * min(36cqmin, 11.5rem))) rotate(${-item.slot.angle}deg)`,
                 }}
               >
-                <strong>{item.italian}</strong>
-                <span>{item.translation}</span>
+                <div
+                  className="launch-float"
+                  style={{
+                    position: "relative",
+                    top: "auto",
+                    left: "auto",
+                    width: "100%",
+                    maxWidth: "100%",
+                    transform: "none",
+                    boxSizing: "border-box",
+                    overflow: "hidden",
+                    padding: "0.375rem 0.625rem",
+                    ["--fade" as string]: item.slot.fade,
+                  }}
+                >
+                  <strong style={splashText(item.italian.length > 12)}>{item.italian}</strong>
+                  <span style={splashText(item.translation.length > 12)}>{item.translation}</span>
+                </div>
               </div>
             ))}
             <div className="launch-mark">

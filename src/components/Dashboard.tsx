@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Check, MessagesSquare } from "lucide-react";
 import { DECK } from "../data/deck";
-import { LEVELS } from "../lib/copy";
+import { LEVELS, translationOf } from "../lib/copy";
 import { dailyMix } from "../lib/mix";
 import { dayKey } from "../lib/session";
 import { t } from "../lib/ui";
@@ -143,7 +143,7 @@ export function Dashboard({
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm text-white">{card.italian}</span>
-                  <span className="block truncate text-xs text-slate-400">{card.translation[tongue]}</span>
+                  <span className="block truncate text-xs text-slate-400">{translationOf(card, tongue)}</span>
                 </span>
               </li>
             );

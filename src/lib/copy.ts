@@ -1,11 +1,27 @@
 import type { MotherTongue, StudyCard } from "../types";
 
+function leadUpper(text: string, locale: string) {
+  const index = text.search(/\p{L}/u);
+  if (index < 0) return text;
+  const letter = text.charAt(index);
+  const upper = letter.toLocaleUpperCase(locale);
+  if (letter === upper) return text;
+  return text.slice(0, index) + upper + text.slice(index + 1);
+}
+
+export function capitalizedItalian(text: string) {
+  return leadUpper(text, "it");
+}
+
 export function translationOf(card: StudyCard, lang: MotherTongue) {
-  return card.translation[lang];
+  const text = card.translation[lang];
+  return lang === "uk" ? leadUpper(text, "uk") : text;
 }
 
 export function exampleTranslationOf(card: StudyCard, lang: MotherTongue) {
-  return card.exampleTranslation?.[lang];
+  const text = card.exampleTranslation?.[lang];
+  if (!text || lang !== "uk") return text;
+  return leadUpper(text, "uk");
 }
 
 export const LEVELS = [

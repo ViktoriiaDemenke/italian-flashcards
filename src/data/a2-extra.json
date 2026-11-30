@@ -2506,7 +2506,7 @@
     "word": "Il pronto soccorso",
     "translations": {
       "en": "the emergency room",
-      "uk": "швидка допомога",
+      "uk": "приймальне відділення",
       "ru": "приёмное отделение",
       "de": "die Notaufnahme",
       "pl": "oddział ratunkowy",
@@ -2521,7 +2521,7 @@
       },
       "uk": {
         "sentence": "Andiamo al pronto soccorso per il braccio.",
-        "translation": "Їдемо в приймальне через руку."
+        "translation": "Їдемо в приймальне відділення через руку."
       },
       "ru": {
         "sentence": "Andiamo al pronto soccorso per il braccio.",
@@ -5221,7 +5221,7 @@
       },
       "uk": {
         "sentence": "Il dentista riceve nel pomeriggio.",
-        "translation": "Стоматолог приймає по обіді."
+        "translation": "Стоматолог приймає після полудня."
       },
       "ru": {
         "sentence": "Il dentista riceve nel pomeriggio.",
